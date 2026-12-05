@@ -265,6 +265,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;background:var(-
 .marquee-wrap{background:var(--green);padding:.9rem 0;overflow:hidden;border-top:3px solid var(--green3);border-bottom:3px solid var(--green3)}
 .aviso-envio{background:#fff3cd;border-bottom:3px solid #f0a500;padding:1rem 6%;display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap;text-align:center}
 .aviso-envio-ico{font-size:1.5rem;line-height:1}
+.aviso-puente{background:#141414;border-bottom:4px solid #7ed321;padding:1.1rem 6%;display:flex;align-items:center;justify-content:center;gap:.9rem 1.2rem;flex-wrap:wrap;text-align:center;color:#fff}
+.aviso-puente-ttl{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+.aviso-puente-ttl span{color:#7ed321}
+.aviso-puente p{font-size:.88rem;font-weight:700;line-height:1.5;margin:0}
+.aviso-puente-chip{display:inline-block;background:#7ed321;color:#141414;border-radius:100px;padding:.15rem .7rem;font-weight:900;margin:0 .15rem}
+.aviso-puente-btn{background:#7ed321;color:#141414;border:none;cursor:pointer;border-radius:100px;padding:.6rem 1.3rem;font-weight:900;font-size:.82rem;white-space:nowrap}
+.aviso-puente-btn:hover{background:#95e63a;transform:translateY(-1px)}
 .aviso-envio p{font-size:.88rem;font-weight:700;color:#7a4f00;line-height:1.5;margin:0}
 .aviso-envio-btn{background:#7a4f00;color:var(--white);border:none;cursor:pointer;border-radius:100px;padding:.6rem 1.3rem;font-weight:900;font-size:.82rem;letter-spacing:.02em;white-space:nowrap}
 .aviso-envio-btn:hover{background:#5c3b00;transform:translateY(-1px)}
@@ -1049,6 +1056,13 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
   </div>
 </div>
 
+<!-- AVISO: PUENTE DE DICIEMBRE (se oculta solo a partir del 9/12/2026) -->
+<div class="aviso-puente" id="aviso-puente" style="display:none">
+  <div class="aviso-puente-ttl">🎉 ¡Feliz <span>Puente</span>!</div>
+  <p>Abrimos <span class="aviso-puente-chip">de sábado a martes</span> (5 – 8 dic) · 🌙 Noches de 19:00 a 00:00<br>☀️ <strong>Sábado y domingo también a mediodía</strong>, de 13:00 a 16:00</p>
+  <button class="aviso-puente-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pedir ahora</button>
+</div>
+
 <!-- AVISO: REPARTO SUSPENDIDO -->
 <div class="aviso-envio" id="aviso-envio" style="display:none">
   <span class="aviso-envio-ico">🏪</span>
@@ -1559,8 +1573,8 @@ async function reprintTicket(id) {
 window.addEventListener('load', () => {
   // Widget abierto/cerrado
   function updateOpenWidget(){
-    const n=new Date(),h=n.getHours(),m=n.getMinutes(),closedToday=isClosedDay();
-    const open=!closedToday&&((h>=19)||(h===0&&m===0)); // 19:00 – 00:00, cerrado los lunes (salvo excepción)
+    const closedToday=isClosedDay();
+    const open=isOpenNow(); // 19:00 – 00:00 (+ mediodía en días puntuales), cerrado los lunes (salvo excepción)
     const tag=document.getElementById('hero-tagline');
     const dot=document.getElementById('hero-tagline-dot');
     const txt=document.getElementById('hero-tagline-txt');
@@ -1572,9 +1586,10 @@ window.addEventListener('load', () => {
     } else {
       tag.style.background='rgba(160,60,40,.85)';
       dot.style.background='#ff9966';
-      txt.textContent=closedToday?(isRestDay()?'Hoy cerrado por descanso':'Cerrado los lunes · Abrimos martes'):'Cerrado · Abrimos a las 19:00';
+      txt.textContent=closedToday?(isRestDay()?'Hoy cerrado por descanso':'Cerrado los lunes · Abrimos martes'):'Cerrado · Abrimos a las '+nextOpenHour();
     }
   }
+  initAvisoPuente();
   updateOpenWidget();
   setInterval(updateOpenWidget,60000);
 });
@@ -2226,10 +2241,10 @@ function openCart(){document.getElementById('cart-ov').classList.add('open');doc
 function closeCart(){document.getElementById('cart-ov').classList.remove('open');document.getElementById('cart-sb').classList.remove('open');document.body.style.overflow='';}
 function renderCart(){
   const el=document.getElementById('cart-items-list'),ft=document.getElementById('cart-footer');
-  const _now=new Date(),_h=_now.getHours(),_open=(_h>=19)||(_h===0);
+  const _open=isOpenNow();
   const _closed=isClosedDay();
   const _closedWarn=_closed?`<div style="background:#f8d7da;border:1.5px solid #dc3545;border-radius:10px;padding:.7rem .95rem;font-size:.81rem;font-weight:700;color:#721c24;margin-bottom:.7rem;line-height:1.45">🚫 <strong>${isRestDay()?'Hoy cerrado por descanso':'Cerrado los lunes'}</strong><br>Hoy no podemos aceptar pedidos. ¡Te esperamos ${isRestDay()?'mañana':'el martes'} a partir de las 19:00!</div>`:'';
-  const _warn=(!_closed&&!_open)?`<div style="background:#fff3cd;border:1.5px solid #f0a500;border-radius:10px;padding:.7rem .95rem;font-size:.81rem;font-weight:700;color:#7a4f00;margin-bottom:.7rem;line-height:1.45">⏰ <strong>Fuera de horario</strong> — Cocina abierta de 19:00 a 23:30.<br>Puedes hacer tu pedido ahora pero no empezará a prepararse hasta las 19:00 y puede tardar más de lo habitual.</div>`:'';
+  const _warn=(!_closed&&!_open)?`<div style="background:#fff3cd;border:1.5px solid #f0a500;border-radius:10px;padding:.7rem .95rem;font-size:.81rem;font-weight:700;color:#7a4f00;margin-bottom:.7rem;line-height:1.45">⏰ <strong>Fuera de horario</strong> — Cocina abierta de ${isMiddayDay()?MIDDAY_FROM+':00 a '+MIDDAY_TO+':00 y de ':''}19:00 a 23:30.<br>Puedes hacer tu pedido ahora pero no empezará a prepararse hasta las ${nextOpenHour()} y puede tardar más de lo habitual.</div>`:'';
   if(!cart.length){el.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío.</p></div>`;ft.innerHTML=_closedWarn+_warn+`<button class="btn-checkout" disabled>Ir al pago</button>`;return;}
   el.innerHTML=cart.map((it,i)=>`<div class="c-item">${thumbHTML({img:it.img,name:it.name,cat:(PRODUCTS.find(p=>p.id===it.id)||{}).cat},'c-item-img')}<div class="c-item-info"><p class="c-item-name">${it.name}</p><p class="c-item-ext">${it.extras&&it.extras.length?'+ '+it.extras.map(e=>e.name).join(', '):''}${it.extras&&it.extras.length&&it.removed&&it.removed.length?' · ':''}${it.removed&&it.removed.length?'<span style="color:#e07b39">SIN: '+it.removed.join(', ')+'</span>':it.extras&&it.extras.length?'':'Sin cambios'}</p><div class="c-item-bot"><span class="c-item-price">${it.lineTotal.toFixed(2)}€</span><div class="c-item-qty"><button class="cqb" onclick="cCQ(${i},-1)">−</button><span style="font-size:.85rem;font-weight:600;min-width:14px;text-align:center">${it.qty}</span><button class="cqb" onclick="cCQ(${i},1)">+</button></div></div></div><button class="c-item-del" onclick="dCI(${i})">🗑</button></div>`).join('');
   const sub=cart.reduce((a,i)=>a+i.lineTotal,0),disc=pickupDiscount(sub);
@@ -2303,10 +2318,25 @@ function oCO(){
   },50);
 }
 function closeCO(){document.getElementById('checkout-ov').classList.remove('open');document.body.style.overflow='';}
-const OPEN_MONDAY_EXCEPTIONS=['2026-09-07','2026-11-02']; // lunes puntuales abiertos por excepción
+const OPEN_MONDAY_EXCEPTIONS=['2026-09-07','2026-11-02','2026-12-07']; // lunes puntuales abiertos por excepción
+const MIDDAY_OPEN_DAYS=['2026-12-05','2026-12-06']; // días puntuales abiertos también a mediodía (puente de diciembre)
+const MIDDAY_FROM=13,MIDDAY_TO=16; // horario de mediodía: 13:00 – 16:00
+const PUENTE_BANNER_UNTIL='2026-12-08'; // último día en que se muestra el aviso del puente
 const EXTRA_CLOSED_DAYS=['2026-11-11']; // días puntuales cerrados por descanso
 function _ymd(n){return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
 function isRestDay(){return EXTRA_CLOSED_DAYS.includes(_ymd(new Date()));}
+function isMiddayDay(){return MIDDAY_OPEN_DAYS.includes(_ymd(new Date()));}
+function isOpenNow(){ // noches 19:00 – 00:00 y, en días puntuales, también a mediodía
+  if(isClosedDay()) return false;
+  const n=new Date(),h=n.getHours(),m=n.getMinutes();
+  if(h>=19||(h===0&&m===0)) return true;
+  return isMiddayDay()&&h>=MIDDAY_FROM&&h<MIDDAY_TO;
+}
+function nextOpenHour(){return (isMiddayDay()&&new Date().getHours()<MIDDAY_FROM)?String(MIDDAY_FROM).padStart(2,'0')+':00':'19:00';}
+function initAvisoPuente(){
+  const el=document.getElementById('aviso-puente');
+  if(el&&_ymd(new Date())<=PUENTE_BANNER_UNTIL) el.style.display='flex';
+}
 function closedToast(){return isRestDay()?'Hoy cerramos por descanso 🚫 ¡Te esperamos mañana a partir de las 19:00!':'Los lunes permanecemos cerrados 🚫 ¡Te esperamos martes a partir de las 19:00!';}
 // ── PROMOS MARTES A JUEVES ─────────────────────────────────────
 const PROMO_DAYS=[2,3,4]; // 2=martes, 3=miércoles, 4=jueves
