@@ -63,13 +63,31 @@
     });});
   }
   function banner(){return d.getElementById('ck-banner');}
+  // Aviso obligatorio: mientras está abierto, la web queda bloqueada (sin scroll, clics ni
+  // tabulador) hasta que se pulse Aceptar o Rechazar. Solo la política de privacidad sigue
+  // accesible desde «Más información».
+  function lockPage(b){
+    d.documentElement.classList.add('ck-lock');
+    Array.prototype.forEach.call(d.body.children,function(el){
+      if(el===b||el.id==='priv-ov'||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(el.tagName)||el.hasAttribute('inert'))return;
+      el.setAttribute('inert','');el.setAttribute('data-ck-inert','');
+    });
+  }
+  function unlockPage(){
+    d.documentElement.classList.remove('ck-lock');
+    Array.prototype.forEach.call(d.querySelectorAll('[data-ck-inert]'),function(el){
+      el.removeAttribute('inert');el.removeAttribute('data-ck-inert');
+    });
+  }
   function showBanner(){
     var b=banner();if(!b)return;
     var s=d.getElementById('ck-state');
     if(s)s.textContent=st.consent==='granted'?'Ahora mismo las tienes aceptadas.':st.consent==='denied'?'Ahora mismo las tienes rechazadas.':'';
     b.classList.add('show');
+    lockPage(b);
+    var f=b.querySelector('.ck-box');if(f)try{f.focus({preventScroll:true});}catch(e){}
   }
-  function hideBanner(){var b=banner();if(b)b.classList.remove('show');}
+  function hideBanner(){var b=banner();if(b)b.classList.remove('show');unlockPage();}
   function setConsent(granted){
     var val=granted?'granted':'denied';
     lsSet(K_CONSENT,JSON.stringify({v:CONSENT_VERSION,analytics:val,ts:Date.now()}));
@@ -692,23 +710,27 @@ footer{background:var(--brown);color:var(--white);padding:3.5rem 6% 2rem}
 .priv-modal ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:.25rem}
 .priv-link{background:none;border:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 
-/* AVISO DE COOKIES (analítica) — por debajo de los modales para no tapar el pedido */
-.ck-banner{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:190;width:min(700px,calc(100vw - 1.6rem));display:none;align-items:center;gap:1rem;background:var(--brown);color:var(--white);border-radius:18px;padding:1rem 1.1rem 1rem 1.25rem;box-shadow:0 12px 36px rgba(30,26,18,.4);border:1px solid rgba(255,255,255,.08)}
-.ck-banner.show{display:flex}
-.ck-txt{flex:1;min-width:0;font-size:.82rem;line-height:1.5;color:rgba(255,253,248,.82)}
+/* AVISO DE COOKIES (analítica) — obligatorio: tapa y bloquea la web hasta Aceptar o Rechazar.
+   Por encima de todo salvo la política de privacidad (.priv-ov, 700), que se abre desde «Más información». */
+html.ck-lock,html.ck-lock body{overflow:hidden!important}
+.ck-banner{position:fixed;inset:0;z-index:690;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(30,26,18,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overscroll-behavior:contain}
+.ck-banner.show{display:flex;animation:ckIn .25s ease}
+@keyframes ckIn{from{opacity:0}to{opacity:1}}
+.ck-box{width:min(460px,100%);max-height:calc(100vh - 2rem);overflow-y:auto;background:var(--brown);color:var(--white);border-radius:20px;padding:1.6rem 1.5rem 1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);text-align:center;outline:none}
+.ck-ico{font-size:2.2rem;line-height:1;margin-bottom:.6rem}
+.ck-title{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:1.35rem;line-height:1.2;color:var(--white);margin:0 0 .6rem}
+.ck-txt{font-size:.86rem;line-height:1.55;color:rgba(255,253,248,.82)}
 .ck-txt strong{color:var(--white)}
 .ck-txt .priv-link{color:var(--yellow);font-weight:800}
-.ck-state{display:block;margin-top:.15rem;font-weight:800;color:var(--yellow)}
+.ck-state{display:block;margin-top:.5rem;font-weight:800;color:var(--yellow)}
 .ck-state:empty{display:none}
-.ck-btns{display:flex;gap:.5rem;flex-shrink:0}
-.ck-btn{min-width:104px;border-radius:12px;padding:.65rem 1.1rem;font-weight:900;font-size:.86rem}
+.ck-btns{display:flex;gap:.6rem;margin-top:1.2rem}
+.ck-btn{flex:1;border-radius:12px;padding:.8rem 1.1rem;font-weight:900;font-size:.92rem}
 .ck-no{background:var(--cream);color:var(--brown)}
 .ck-no:hover{background:var(--cream2)}
 .ck-yes{background:var(--green);color:var(--white)}
 .ck-yes:hover{background:var(--green2)}
-body:has(.fab-pedido.visible) .ck-banner{bottom:4.6rem}
-@media(max-width:768px){body.has-cartbar .ck-banner{bottom:5.6rem}body.has-cartbar:has(.fab-pedido.visible) .ck-banner{bottom:9.4rem}}
-@media(max-width:600px){.ck-banner{flex-direction:column;align-items:stretch;gap:.75rem;bottom:.8rem;padding:1rem}.ck-btn{flex:1}}
+@media(max-width:420px){.ck-box{padding:1.3rem 1.1rem 1.1rem}.ck-btns{flex-direction:column-reverse}}
 
 @media(max-width:768px){.adm-time{display:none}}
 @media(max-width:520px){
@@ -1505,12 +1527,17 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
 
 <div class="toast" id="toast"></div>
 
-<!-- AVISO DE COOKIES (analítica). Lo gestiona el script de analítica del <head>. -->
-<div class="ck-banner" id="ck-banner" role="region" aria-label="Aviso de cookies">
-  <p class="ck-txt">🍪 <strong>¿Nos dejas medir las visitas?</strong> Usamos cookies de análisis (Google Analytics) para saber cómo se usa la web y mejorarla. Solo se activan si las aceptas y puedes cambiar de opinión cuando quieras en «Configurar cookies», al pie de la página. <button class="priv-link" onclick="openPriv();var c=document.getElementById('priv-cookies');if(c)c.scrollIntoView({block:'start'})">Más información</button><span class="ck-state" id="ck-state"></span></p>
-  <div class="ck-btns">
-    <button class="ck-btn ck-no" onclick="chaoAnalytics.reject()">Rechazar</button>
-    <button class="ck-btn ck-yes" onclick="chaoAnalytics.accept()">Aceptar</button>
+<!-- AVISO DE COOKIES (analítica), obligatorio. Lo gestiona el script de analítica del <head>:
+     bloquea la web hasta que se pulse Aceptar o Rechazar (con cualquiera de los dos se navega igual). -->
+<div class="ck-banner" id="ck-banner" role="dialog" aria-modal="true" aria-labelledby="ck-title" aria-describedby="ck-desc">
+  <div class="ck-box" tabindex="-1">
+    <div class="ck-ico" aria-hidden="true">🍪</div>
+    <h2 class="ck-title" id="ck-title">¿Nos dejas medir las visitas?</h2>
+    <p class="ck-txt" id="ck-desc">Usamos cookies de análisis (Google Analytics) para saber cómo se usa la web y mejorarla. Solo se activan si las aceptas. <strong>Para entrar, elige una opción:</strong> si las rechazas puedes usar la web igual, y puedes cambiar de opinión cuando quieras en «Configurar cookies», al pie de la página. <button class="priv-link" onclick="openPriv();var c=document.getElementById('priv-cookies');if(c)c.scrollIntoView({block:'start'})">Más información</button><span class="ck-state" id="ck-state"></span></p>
+    <div class="ck-btns">
+      <button class="ck-btn ck-no" onclick="chaoAnalytics.reject()">Rechazar</button>
+      <button class="ck-btn ck-yes" onclick="chaoAnalytics.accept()">Aceptar</button>
+    </div>
   </div>
 </div>
 
