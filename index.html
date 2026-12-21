@@ -665,6 +665,23 @@ footer{background:var(--brown);color:var(--white);padding:3.5rem 6% 2rem}
 .confirm-no{flex:1;background:var(--cream2);color:var(--brown2);border:2px solid var(--cream3);padding:.78rem;border-radius:100px;font-weight:800;font-size:.9rem}
 .confirm-no:hover{border-color:var(--green);color:var(--green)}
 
+/* CARTEL DE NAVIDAD: franja en la portada + ventana al entrar.
+   La ventana va por debajo del aviso de cookies (690) y de la privacidad (700). */
+.ev-banner{background:radial-gradient(ellipse at 50% 30%,#2a1a0c 0%,#0e0a07 70%);padding:2.8rem 6%;display:flex;justify-content:center}
+.ev-banner[hidden]{display:none}
+.ev-banner-btn{display:block;width:100%;max-width:340px;padding:0;border:none;background:none;border-radius:var(--r);cursor:zoom-in;transition:transform .25s}
+.ev-banner-btn:hover{transform:translateY(-3px)}
+.ev-banner-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:4px}
+.ev-banner img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:0 10px 44px rgba(0,0,0,.55),0 0 0 1px rgba(240,196,84,.25)}
+.ev-ov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:650;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ev-ov.open{opacity:1;visibility:visible;transition:opacity .3s}
+.ev-modal{width:min(380px,100%,calc((100vh - 4rem)*.5625));width:min(380px,100%,calc((100dvh - 4rem)*.5625));position:relative;transform:scale(.95) translateY(20px);transition:transform .3s}
+.ev-ov.open .ev-modal{transform:scale(1) translateY(0)}
+.ev-modal img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.ev-x{position:absolute;top:-14px;right:-14px;background:var(--white);border:none;color:var(--brown2);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;font-weight:700;transition:all .18s;z-index:10;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.ev-x:hover{background:var(--cream2)}
+@media(max-width:420px){.ev-x{top:-10px;right:-6px}}
+
 /* NOVEDADES (consentimiento publicidad) */
 .nl-ov{position:fixed;inset:0;background:rgba(30,26,18,.72);z-index:450;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .25s;backdrop-filter:blur(5px)}
 .nl-ov.open{opacity:1;pointer-events:all}
@@ -1132,6 +1149,21 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
   </div>
   <p class="oferta-legal">Bebida gratis válida únicamente martes, miércoles y jueves. El 15% de descuento por recogida se aplica todos los días.</p>
 </section>
+
+<!-- CARTEL DE NAVIDAD: se muestra hasta EV_HASTA (ver initEventoNavidad) -->
+<section class="ev-banner" id="ev-banner" hidden>
+  <button class="ev-banner-btn" type="button" onclick="openEventModal()" aria-label="Ver el cartel de Navidad en grande">
+    <img src="anuncio_navidad_bebida_web.jpg" width="760" height="1350" loading="lazy" alt="Estas Navidades Burger Chao te regala la bebida al cenar con nosotros, de lunes a jueves. Abiertos todos los días."/>
+  </button>
+</section>
+
+<!-- CARTEL DE NAVIDAD: ventana al entrar (una vez por visita, después del aviso de cookies) -->
+<div class="ev-ov" id="ev-ov" role="dialog" aria-modal="true" aria-label="Cartel de Navidad" onclick="if(event.target===this)closeEventModal()">
+  <div class="ev-modal">
+    <button class="ev-x" type="button" onclick="closeEventModal()" aria-label="Cerrar">✕</button>
+    <img src="anuncio_navidad_bebida_web.jpg" width="760" height="1350" alt="Estas Navidades Burger Chao te regala la bebida al cenar con nosotros, de lunes a jueves. Abiertos todos los días."/>
+  </div>
+</div>
 
 <section class="featured" id="destacados">
   <div class="featured-header">
@@ -2155,7 +2187,45 @@ document.addEventListener('DOMContentLoaded',()=>{
   initAvisoEnvio();
   initPromoUI();
   initDesign();
+  initEventoNavidad();
 });
+
+// ── CARTEL DE NAVIDAD ─────────────────────────────────────────────────────────
+// Franja en la portada y ventana al entrar. Todo se oculta solo a partir de EV_HASTA.
+// La ventana sale una vez por visita, cuando ya se ha respondido al aviso de cookies,
+// y nunca en los equipos del local ni al abrir el panel (#admin).
+const EV_HASTA=new Date(2027,0,7);   // 7 de enero de 2027, pasado Reyes
+let evLastFocus=null;
+function openEventModal(){
+  const ov=document.getElementById('ev-ov');if(!ov)return;
+  evLastFocus=document.activeElement;
+  ov.classList.add('open');
+  try{sessionStorage.setItem('bb_ev_navidad','1');}catch(e){}
+  const x=ov.querySelector('.ev-x');if(x)try{x.focus({preventScroll:true});}catch(e){}
+}
+function closeEventModal(){
+  const ov=document.getElementById('ev-ov');
+  if(!ov||!ov.classList.contains('open'))return;
+  ov.classList.remove('open');
+  if(evLastFocus&&evLastFocus.focus)try{evLastFocus.focus({preventScroll:true});}catch(e){}
+}
+function initEventoNavidad(){
+  if(new Date()>=EV_HASTA)return;
+  const sec=document.getElementById('ev-banner');if(sec)sec.hidden=false;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEventModal();});
+  let staff=false,visto=false;
+  try{staff=localStorage.getItem('bb_staff_device')==='1';}catch(e){}
+  try{visto=sessionStorage.getItem('bb_ev_navidad')==='1';}catch(e){}
+  if(staff||visto||location.hash==='#admin')return;
+  const html=document.documentElement;
+  if(!html.classList.contains('ck-lock')){setTimeout(openEventModal,1000);return;}
+  // El aviso de cookies está bloqueando la web: esperar a que se acepte o rechace
+  const mo=new MutationObserver(()=>{
+    if(html.classList.contains('ck-lock'))return;
+    mo.disconnect();setTimeout(openEventModal,600);
+  });
+  mo.observe(html,{attributes:true,attributeFilter:['class']});
+}
 
 // ── DISEÑO: nav al hacer scroll + apariciones suaves ──────────────────────────
 function initDesign(){
