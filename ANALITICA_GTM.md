@@ -52,8 +52,8 @@ Antes de cada evento de comercio electrónico se envía `{ecommerce: null}`. Mon
 | `view_item` | Se abre la ficha de un producto (tarjeta o botón «+») | Precio del producto |
 | `add_to_cart` | «Añadir al carrito», o «+» de cantidad en el carrito | Precio unitario × unidades añadidas |
 | `remove_from_cart` | Papelera del carrito, o «−» de cantidad (solo si baja de verdad) | Precio unitario × unidades quitadas |
-| `view_cart` | Se abre el carrito con productos | Total del carrito con el −15 % de recogida |
-| `begin_checkout` | «Ir al pago» abre el checkout | Total con el −15 % |
+| `view_cart` | Se abre el carrito con productos | Total del carrito |
+| `begin_checkout` | «Ir al pago» abre el checkout | Total del pedido |
 | `purchase` | **El servidor (Firestore) confirma que el pedido se ha guardado** | `order.total` (lo mismo que ve el cliente y la cocina) |
 | `refund` | El local **cancela** un pedido y el navegador del cliente lo ve | `order.total` del pedido cancelado |
 | `click_call` | Clic real en un enlace `tel:` | — |

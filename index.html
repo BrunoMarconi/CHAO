@@ -402,14 +402,12 @@ section{padding:5rem 6%}
 .ofertas-hd h2{font-family:'Black Han Sans',sans-serif;font-size:clamp(2rem,4.5vw,3.2rem);color:var(--white);line-height:1.05}
 .ofertas-hd h2 span{color:var(--yellow)}
 .ofertas-hd p{color:rgba(255,253,248,.65);font-weight:600;font-size:.9rem;margin-top:.6rem}
-.ofertas-grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.ofertas-grid{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:1.4rem}
 .oferta-card{border-radius:var(--r);padding:2.1rem 1.8rem;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .oferta-card.recogida{background:linear-gradient(150deg,#b3ac1f 0%,#8d8716 100%);color:#1b1905}
-.oferta-card.duo{background:linear-gradient(150deg,#52a75f 0%,#2a5c31 100%);color:var(--white)}
 .oferta-deco{position:absolute;right:-1.2rem;bottom:-2rem;font-size:8rem;line-height:1;opacity:.16;pointer-events:none}
 .oferta-chip{align-self:flex-start;border-radius:100px;padding:.3rem .85rem;font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:1rem}
 .oferta-card.recogida .oferta-chip{background:rgba(27,25,5,.18);color:#1b1905}
-.oferta-card.duo .oferta-chip{background:rgba(255,255,255,.2);color:var(--white)}
 .oferta-chip.hoy{background:var(--yellow)!important;color:#1b1905!important;box-shadow:0 0 0 2px rgba(245,200,66,.35)}
 .oferta-card h3{font-family:'Black Han Sans',sans-serif;font-size:clamp(1.5rem,3.2vw,2.15rem);line-height:1.05;margin-bottom:.8rem}
 .oferta-card .oferta-txt{font-size:.9rem;font-weight:700;line-height:1.6;opacity:.85;margin-bottom:1rem;position:relative;z-index:1}
@@ -418,12 +416,10 @@ section{padding:5rem 6%}
 .oferta-cond{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.3rem;position:relative;z-index:1}
 .oferta-cond span{border-radius:100px;padding:.26rem .75rem;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .oferta-card.recogida .oferta-cond span{background:rgba(27,25,5,.14);color:#1b1905}
-.oferta-card.duo .oferta-cond span{background:rgba(255,255,255,.16);color:var(--white)}
 .oferta-btn{margin-top:auto;align-self:flex-start;border:none;cursor:pointer;border-radius:100px;padding:.78rem 1.6rem;font-weight:900;font-size:.88rem;letter-spacing:.03em;background:#1b1905;color:var(--white);position:relative;z-index:1}
-.oferta-card.duo .oferta-btn{background:var(--yellow);color:#1b1905}
 .oferta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .oferta-legal{max-width:1180px;margin:1.4rem auto 0;text-align:center;font-size:.78rem;font-weight:700;color:rgba(255,253,248,.5)}
-@media(max-width:800px){.ofertas-grid{grid-template-columns:1fr}.oferta-deco{font-size:6rem}}
+@media(max-width:800px){.oferta-deco{font-size:6rem}}
 .promo-box{background:var(--greendim);border:1.5px dashed var(--green);border-radius:var(--r2);padding:.9rem 1rem}
 .promo-box-hd{font-weight:900;font-size:.92rem;color:var(--green3);margin-bottom:.3rem}
 .promo-box-txt{font-size:.8rem;font-weight:600;color:var(--gray);line-height:1.5;margin-bottom:.6rem}
@@ -766,7 +762,7 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
 .cart-btn.bump{animation:cartBump .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes cartBump{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
 
-/* Hero: entrada animada, CTA más claro, sello -15% y aviso de scroll */
+/* Hero: entrada animada, CTA más claro y aviso de scroll */
 .hero-content>*{animation:heroUp .9s cubic-bezier(.2,.8,.2,1) both}
 .hero-content>*:nth-child(1){animation-delay:.05s}.hero-content>*:nth-child(2){animation-delay:.15s}
 .hero-content>*:nth-child(3){animation-delay:.25s}.hero-content>*:nth-child(4){animation-delay:.38s}
@@ -777,31 +773,19 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
 .btn-hero{display:inline-flex;align-items:center;gap:.55rem;padding:1rem 1.9rem;font-size:1rem;box-shadow:0 8px 28px rgba(58,125,68,.45)}
 .btn-hero .arr{display:inline-block;transition:transform .2s}
 .btn-hero:hover .arr{transform:translateX(4px)}
-.hero-stamp{position:absolute;z-index:3;right:calc(45% - 72px);top:clamp(110px,18vh,180px);width:144px;height:144px;pointer-events:none;animation:stampIn .9s .7s cubic-bezier(.3,1.5,.5,1) both}
-.hero-stamp-ring{position:absolute;inset:0;animation:stampSpin 18s linear infinite}
-.hero-stamp-ring text{font-family:'Black Han Sans',sans-serif;font-size:13.5px;letter-spacing:2.6px;fill:var(--brown)}
-.hero-stamp-core{position:absolute;inset:14px;border-radius:50%;background:var(--yellow);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 3px var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-10deg)}
-.hero-stamp-core b{font-family:'Black Han Sans',sans-serif;font-size:2.35rem;line-height:.9;color:var(--brown)}
-.hero-stamp-core span{font-size:.62rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--brown2)}
-.hero-stamp-bg{position:absolute;inset:0;border-radius:50%;background:var(--orange);box-shadow:0 10px 34px rgba(212,101,26,.45)}
-@keyframes stampSpin{to{transform:rotate(360deg)}}
-@keyframes stampIn{from{opacity:0;transform:scale(.4) rotate(-40deg)}to{opacity:1;transform:none}}
 .hero-scroll{position:absolute;z-index:3;left:6%;bottom:1.6rem;display:flex;align-items:center;gap:.6rem;color:rgba(255,253,248,.55);font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;animation:heroUp 1s .9s both}
 .hero-scroll i{width:20px;height:32px;border:2px solid rgba(255,253,248,.45);border-radius:12px;position:relative}
 .hero-scroll i::after{content:'';position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--yellow);animation:scrollDot 1.8s ease-in-out infinite}
 @keyframes scrollDot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(11px)}}
 @media(max-height:760px){.hero-scroll{display:none}}
-/* Escritorio: «Desliza» junto al vídeo (no encima de los botones) y sello por encima del titular */
+/* Escritorio: «Desliza» junto al vídeo (no encima de los botones) */
 @media(min-width:901px){
   .hero-scroll{left:auto;right:calc(45% + 1.5rem)}
-  .hero-stamp{top:clamp(84px,11vh,120px)}
 }
 @media(max-width:1200px){.hero-scroll{display:none}}   /* columna de texto estrecha: no cabe sin tapar los botones */
-@media(max-width:350px){.hero .hero-stamp{top:134px}}   /* móviles muy estrechos: bajo la etiqueta «Abierto» */
-@media(max-width:900px){.hero-stamp{right:5%;top:96px;width:112px;height:112px}.hero-stamp-core b{font-size:1.8rem}.hero-stamp-core span{font-size:.52rem}.hero-stamp-ring text{font-size:13px}}
 /* Titular en móvil: que «BIENVENIDOS» quepa entero (gana a la regla .hero h1 de 13vw de más abajo) */
 @media(max-width:768px){.hero .hero-content h1{font-size:clamp(2.3rem,11.6vw,5rem)}}
-@media(max-width:520px){.hero .hero-content h1{font-size:clamp(2.3rem,11.6vw,3.4rem)}.hero-stamp{width:96px;height:96px;top:86px;right:4%}.hero-stamp-core{inset:12px}.hero-stamp-core b{font-size:1.5rem}.hero-scroll{display:none}}
+@media(max-width:520px){.hero .hero-content h1{font-size:clamp(2.3rem,11.6vw,3.4rem)}.hero-scroll{display:none}}
 
 /* Carta: categorías fijas al bajar + tarjetas más limpias + miniaturas sin foto */
 .menu-cats{position:sticky;top:66px;z-index:40;background:linear-gradient(var(--cream) 82%,rgba(244,241,234,0));padding:.85rem 0 1rem;margin-bottom:1.2rem;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -854,8 +838,8 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
 }
 
 @media(prefers-reduced-motion:reduce){
-  .hero-content>*,.hero-stamp,.hero-scroll,.menu-grid .mitem{animation:none!important}
-  .hero-stamp-ring,.hero h1 .accent,.nl-emoji{animation:none!important}
+  .hero-content>*,.hero-scroll,.menu-grid .mitem{animation:none!important}
+  .hero h1 .accent,.nl-emoji{animation:none!important}
   .js-reveal .reveal{opacity:1;transform:none;transition:none}
 }
 
@@ -1071,15 +1055,6 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
       <button class="btn-ghost" onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">Nuestra historia</button>
     </div>
   </div>
-  <!-- Sello: descuento por recoger -->
-  <div class="hero-stamp" aria-label="15% de descuento recogiendo en el local">
-    <div class="hero-stamp-bg"></div>
-    <svg class="hero-stamp-ring" viewBox="0 0 144 144" aria-hidden="true">
-      <defs><path id="stampCircle" d="M72,72 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
-      <text><textPath href="#stampCircle">RECOGE EN EL LOCAL ★ PIDE ONLINE ★ </textPath></text>
-    </svg>
-    <div class="hero-stamp-core"><b>-15%</b><span>en tu pedido</span></div>
-  </div>
   <div class="hero-scroll" aria-hidden="true"><i></i>Desliza</div>
   <!-- Desktop right: video preview -->
   <div class="hero-right">
@@ -1114,7 +1089,7 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
   <div class="ofertas-hd">
     <p class="oferta-eyebrow">🔥 Ofertas de la semana</p>
     <h2>MARTES, MIÉRCOLES<br>Y <span>JUEVES</span></h2>
-    <p>Dos motivos para pedir entre semana. Solo estos tres días.</p>
+    <p>Un buen motivo para pedir entre semana. Solo estos tres días.</p>
   </div>
   <div class="ofertas-grid">
 
@@ -1132,22 +1107,8 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
       <button class="oferta-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pedir y recoger</button>
     </div>
 
-    <div class="oferta-card duo">
-      <span class="oferta-deco">🏪</span>
-      <span class="oferta-chip">Todos los días</span>
-      <h3>RECOGE EN EL LOCAL.<br>TE DESCONTAMOS UN 15%.</h3>
-      <p class="oferta-txt">Ya no hacemos reparto a domicilio. Por la molestia de venir a por tu pedido, te aplicamos un <strong>15% de descuento</strong> en todo lo que pidas online.</p>
-      <div class="oferta-precio">-15% <small>en tu pedido</small></div>
-      <div class="oferta-cond">
-        <span>🏪 Recogida en local</span>
-        <span>📅 Todos los días</span>
-        <span>Sin mínimo</span>
-      </div>
-      <button class="oferta-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pedir y recoger</button>
-    </div>
-
   </div>
-  <p class="oferta-legal">Bebida gratis válida únicamente martes, miércoles y jueves. El 15% de descuento por recogida se aplica todos los días.</p>
+  <p class="oferta-legal">Bebida gratis válida únicamente martes, miércoles y jueves.</p>
 </section>
 
 <!-- CARTEL DE NAVIDAD: se muestra hasta EV_HASTA (ver initEventoNavidad) -->
@@ -1262,7 +1223,7 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
   <div class="why-grid">
     <div class="why-card"><div class="why-icon">🥩</div><h3 class="why-ttl">Carne de verdad</h3><p class="why-desc">Ternera fresca picada en el día. Sin mezclas raras. Solo producto con actitud.</p></div>
     <div class="why-card"><div class="why-icon">⚡</div><h3 class="why-ttl">Rápidos de verdad</h3><p class="why-desc">Somos rápidos sin descuidar nada. Tu pedido listo en menos de 30 minutos.</p></div>
-    <div class="why-card"><div class="why-icon">🏪</div><h3 class="why-ttl">15% por recoger</h3><p class="why-desc">Pide online, pasa a por tu pedido y te descontamos un 15%. Sin letra pequeña.</p></div>
+    <div class="why-card"><div class="why-icon">🏪</div><h3 class="why-ttl">Recogida en local</h3><p class="why-desc">Pide online y pasa a por tu pedido al local. Así de fácil.</p></div>
     <div class="why-card"><div class="why-icon">🔥</div><h3 class="why-ttl">Recetas propias</h3><p class="why-desc">Las salsas son nuestras. El pan también. No lo encontrarás en ningún otro sitio.</p></div>
   </div>
 </section>
@@ -1373,7 +1334,7 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
         <div class="fg full"><label class="flabel">Tipo de pedido</label>
           <div id="no-delivery-day-warn" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:.6rem .9rem;margin-bottom:.6rem;font-size:.85rem;color:#856404;"></div>
           <div class="otype-wrap">
-            <button class="otype-btn active" id="ot-local" onclick="setOT('local')">🏪 Recoger en local · 15% dto.</button>
+            <button class="otype-btn active" id="ot-local" onclick="setOT('local')">🏪 Recoger en local</button>
           </div>
         </div>
         <div class="fg full" id="promo-drink-wrap" style="display:none">
@@ -1436,7 +1397,6 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
         <h4>RESUMEN</h4>
         <div id="co-sum-items"></div>
         <div style="display:flex;justify-content:space-between;padding:.6rem 0 0;font-size:.82rem;color:var(--gray)"><span>Subtotal</span><span id="co-sub"></span></div>
-        <div style="display:flex;justify-content:space-between;padding:.28rem 0;font-size:.82rem;color:var(--gray)"><span>Descuento recogida (15%)</span><span id="co-ship" style="color:var(--green)"></span></div>
         <div style="display:flex;justify-content:space-between;padding:.6rem 0 0;font-family:'Black Han Sans',sans-serif;font-size:1.35rem;border-top:1.5px solid var(--cream3);margin-top:.3rem"><span>TOTAL</span><span id="co-total" style="color:var(--green)"></span></div>
       </div>
       <div style="margin-top:1.3rem;display:flex;align-items:center;gap:.6rem;background:var(--greendim);border:1px solid var(--greenborder);border-radius:var(--r2);padding:.7rem .9rem;font-size:.82rem;color:var(--green)">
@@ -2334,7 +2294,7 @@ function qAdd(id){openProd(id);}
 
 // ── CART ──────────────────────────────────────────────────────────────────────
 function openCart(){document.getElementById('cart-ov').classList.add('open');document.getElementById('cart-sb').classList.add('open');document.body.style.overflow='hidden';renderCart();
-  const _s=cart.reduce((a,i)=>a+i.lineTotal,0);chaoAnalytics.viewCart(cart,_s-pickupDiscount(_s));}
+  const _s=cart.reduce((a,i)=>a+i.lineTotal,0);chaoAnalytics.viewCart(cart,_s);}
 function closeCart(){document.getElementById('cart-ov').classList.remove('open');document.getElementById('cart-sb').classList.remove('open');document.body.style.overflow='';}
 function renderCart(){
   const el=document.getElementById('cart-items-list'),ft=document.getElementById('cart-footer');
@@ -2344,10 +2304,10 @@ function renderCart(){
   const _warn=(!_closed&&!_open)?`<div style="background:#fff3cd;border:1.5px solid #f0a500;border-radius:10px;padding:.7rem .95rem;font-size:.81rem;font-weight:700;color:#7a4f00;margin-bottom:.7rem;line-height:1.45">⏰ <strong>Fuera de horario</strong> — Cocina abierta de ${isMiddayDay()?MIDDAY_FROM+':00 a '+MIDDAY_TO+':00 y de ':''}19:00 a 23:30.<br>Puedes hacer tu pedido ahora pero no empezará a prepararse hasta las ${nextOpenHour()} y puede tardar más de lo habitual.</div>`:'';
   if(!cart.length){el.innerHTML=`<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Tu carrito está vacío.</p></div>`;ft.innerHTML=_closedWarn+_warn+`<button class="btn-checkout" disabled>Ir al pago</button>`;return;}
   el.innerHTML=cart.map((it,i)=>`<div class="c-item">${thumbHTML({img:it.img,name:it.name,cat:(PRODUCTS.find(p=>p.id===it.id)||{}).cat},'c-item-img')}<div class="c-item-info"><p class="c-item-name">${it.name}</p><p class="c-item-ext">${it.extras&&it.extras.length?'+ '+it.extras.map(e=>e.name).join(', '):''}${it.extras&&it.extras.length&&it.removed&&it.removed.length?' · ':''}${it.removed&&it.removed.length?'<span style="color:#e07b39">SIN: '+it.removed.join(', ')+'</span>':it.extras&&it.extras.length?'':'Sin cambios'}</p><div class="c-item-bot"><span class="c-item-price">${it.lineTotal.toFixed(2)}€</span><div class="c-item-qty"><button class="cqb" onclick="cCQ(${i},-1)">−</button><span style="font-size:.85rem;font-weight:600;min-width:14px;text-align:center">${it.qty}</span><button class="cqb" onclick="cCQ(${i},1)">+</button></div></div></div><button class="c-item-del" onclick="dCI(${i})">🗑</button></div>`).join('');
-  const sub=cart.reduce((a,i)=>a+i.lineTotal,0),disc=pickupDiscount(sub);
-  const _noDel=`<div class="cart-promo">🏪 <strong>Solo recogida en local</strong> — y por recoger te descontamos un <strong>15%</strong>.</div>`;
+  const sub=cart.reduce((a,i)=>a+i.lineTotal,0);
+  const _noDel=`<div class="cart-promo">🏪 <strong>Solo recogida en local</strong>.</div>`;
   const _promoDrink=isPromoDay()?`<div class="cart-promo">🥤 <strong>Recoge en local y te regalamos la bebida.</strong> Escoge la que quieras al hacer el pago.</div>`:'';
-  ft.innerHTML=_closedWarn+_warn+_noDel+_promoDrink+`<div class="cart-row"><span>Subtotal</span><span>${sub.toFixed(2)} €</span></div><div class="cart-row"><span>Descuento recogida (15%)</span><span>-${disc.toFixed(2)} €</span></div><hr class="cart-divider"/><div class="cart-row total"><span>TOTAL</span><span>${(sub-disc).toFixed(2)} €</span></div><button class="btn-checkout" ${_closed?'disabled':''} onclick="oCO()">Ir al pago →</button>`;
+  ft.innerHTML=_closedWarn+_warn+_noDel+_promoDrink+`<div class="cart-row"><span>Subtotal</span><span>${sub.toFixed(2)} €</span></div><hr class="cart-divider"/><div class="cart-row total"><span>TOTAL</span><span>${sub.toFixed(2)} €</span></div><button class="btn-checkout" ${_closed?'disabled':''} onclick="oCO()">Ir al pago →</button>`;
 }
 function cCQ(i,d){const _q=cart[i].qty;cart[i].qty=Math.max(1,cart[i].qty+d);cart[i].lineTotal=cart[i].unitPrice*cart[i].qty;chaoAnalytics.changeQty(cart[i],cart[i].qty-_q);renderCart();updCount();}
 function dCI(i){const _it=cart[i];cart.splice(i,1);chaoAnalytics.removeFromCart(_it);renderCart();updCount();}
@@ -2363,10 +2323,10 @@ function updCount(){
 // Barra fija con el carrito en el móvil
 function updCartBar(n){
   const bar=document.getElementById('cartbar');if(!bar)return;
-  const sub=cart.reduce((a,i)=>a+i.lineTotal,0),tot=sub-pickupDiscount(sub);
+  const sub=cart.reduce((a,i)=>a+i.lineTotal,0);
   bar.querySelector('.cartbar-n').textContent=n;
-  bar.querySelector('.cartbar-t b').textContent=tot.toFixed(2).replace('.',',')+' €';
-  bar.querySelector('.cartbar-t small').textContent=(n===1?'1 producto':n+' productos')+' · −15% incluido';
+  bar.querySelector('.cartbar-t b').textContent=sub.toFixed(2).replace('.',',')+' €';
+  bar.querySelector('.cartbar-t small').textContent=(n===1?'1 producto':n+' productos');
   bar.classList.toggle('show',n>0);
   document.body.classList.toggle('has-cartbar',n>0);
 }
@@ -2389,14 +2349,14 @@ function oCO(){
   oType='local';shipCost=0;
   const _noDeliveryWarn=document.getElementById('no-delivery-day-warn');
   if(_noDeliveryWarn){
-    _noDeliveryWarn.innerHTML='🏪 Ya <strong>no hacemos reparto a domicilio</strong>. Recoge tu pedido en el local y te aplicamos un <strong>15% de descuento</strong>.';
+    _noDeliveryWarn.innerHTML='🏪 Ya <strong>no hacemos reparto a domicilio</strong>. Recoge tu pedido en el local.';
     _noDeliveryWarn.style.display='block';
   }
   updPromoUI();
   updCS();
   document.getElementById('checkout-ov').classList.add('open');
   document.body.style.overflow='hidden';
-  const _s=cart.reduce((a,i)=>a+i.lineTotal,0);chaoAnalytics.beginCheckout(cart,_s-pickupDiscount(_s));
+  const _s=cart.reduce((a,i)=>a+i.lineTotal,0);chaoAnalytics.beginCheckout(cart,_s);
   // Ensure pay-card is active, cash-detail hidden
   setTimeout(()=>{
     const pc=document.getElementById('pay-card'),ps=document.getElementById('pay-cash'),cd=document.getElementById('cash-detail');
@@ -2468,7 +2428,7 @@ function initAvisoEnvio(){
   const el=document.getElementById('aviso-envio');
   if(!el)return;
   const txt=document.getElementById('aviso-envio-txt');
-  if(txt)txt.textContent='Ya no hacemos reparto a domicilio. Por recoger tu pedido te descontamos un 15%.';
+  if(txt)txt.textContent='Ya no hacemos reparto a domicilio. Haz tu pedido online y pásate a recogerlo.';
   el.style.display='flex';
 }
 function initPromoUI(){
@@ -2482,13 +2442,10 @@ function initPromoUI(){
 // Abrimos todos los días: solo se cierra en los descansos puntuales de EXTRA_CLOSED_DAYS
 function isClosedDay(){return isRestDay();}
 // ── SIN REPARTO A DOMICILIO: SOLO RECOGIDA EN LOCAL ─────────────
-// Los pedidos para recoger en el local tienen un 15% de descuento.
-const PICKUP_DISCOUNT=0.15;
-function pickupDiscount(sub){return oType==='local'?Math.round(sub*PICKUP_DISCOUNT*100)/100:0;}
 function isDeliveryPaused(){return true;}
 function isNoDeliveryDay(){return true;}
 function setOT(t){
-  if(t!=='local'){toast('Solo recogida en local 🏪 — ¡con un 15% de descuento!');}
+  if(t!=='local'){toast('Solo recogida en local 🏪');}
   oType='local';shipCost=0;
   const bl=document.getElementById('ot-local');if(bl)bl.classList.add('active');
   const ag=document.getElementById('addr-group');if(ag)ag.style.display='none';
@@ -2497,13 +2454,12 @@ function setOT(t){
   updCS();
 }
 function updCS(){
-  const sub=cart.reduce((a,i)=>a+i.lineTotal,0),disc=pickupDiscount(sub);
+  const sub=cart.reduce((a,i)=>a+i.lineTotal,0);
   const si=document.getElementById('co-sum-items');
   if(si)si.innerHTML=cart.map(i=>`<div class="sum-item"><span class="sum-item-n">${i.qty}× ${i.name}</span><span class="sum-item-p">${i.lineTotal.toFixed(2)}€</span></div>`).join('');
-  const s=document.getElementById('co-sub'),sh=document.getElementById('co-ship'),t=document.getElementById('co-total');
+  const s=document.getElementById('co-sub'),t=document.getElementById('co-total');
   if(s)s.textContent=sub.toFixed(2)+'€';
-  if(sh)sh.textContent='-'+disc.toFixed(2)+'€';
-  if(t)t.textContent=(sub-disc).toFixed(2)+'€';
+  if(t)t.textContent=sub.toFixed(2)+'€';
   // Refresh change calculation if cash is selected
   if(payMethod==='cash'&&!cashExact){
     const ca=document.getElementById('cash-amount');
@@ -2558,7 +2514,7 @@ function toggleCashExact(){
   }
 }
 function calcChange(){
-  const _s=cart.reduce((a,i)=>a+i.lineTotal,0),total=_s-pickupDiscount(_s);
+  const _s=cart.reduce((a,i)=>a+i.lineTotal,0),total=parseFloat(_s.toFixed(2));
   const given=parseFloat(document.getElementById('cash-amount').value)||0;
   cashAmount=given;
   const infoDiv=document.getElementById('cash-change-info');
@@ -2597,7 +2553,7 @@ async function _placeOrder(){
   if(oType!=='local'){setOT('local');}
   // Validate payment
   if(payMethod==='cash'&&!cashExact){
-    const _s=cart.reduce((a,i)=>a+i.lineTotal,0),total=_s-pickupDiscount(_s);
+    const _s=cart.reduce((a,i)=>a+i.lineTotal,0),total=parseFloat(_s.toFixed(2));
     if(!cashAmount||cashAmount<=0){toast('Indica con cuánto vas a pagar en efectivo');return;}
     if(cashAmount<total){toast('El importe no cubre el total del pedido');return;}
   }
@@ -2622,8 +2578,8 @@ async function _placeOrder(){
   const id='Pedido '+orderNum;
   // Guardar datos del cliente para próximos pedidos
   localStorage.setItem('bb_customer', JSON.stringify({name,phone,cp,calle,num}));
-  const sub=cart.reduce((a,i)=>a+i.lineTotal,0),ship=0,discount=pickupDiscount(sub);
-  const total=parseFloat((sub-discount).toFixed(2));
+  const sub=cart.reduce((a,i)=>a+i.lineTotal,0),ship=0,discount=0;
+  const total=parseFloat(sub.toFixed(2));
   // Build payment info
   let payInfo={method:payMethod};
   if(payMethod==='cash'){
