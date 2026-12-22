@@ -395,7 +395,7 @@ section{padding:5rem 6%}
 .pizza-imgs img:first-child{transform:rotate(-2.5deg)}
 .pizza-imgs img:last-child{transform:rotate(2.5deg)}
 
-/* OFERTAS MARTES A JUEVES */
+/* OFERTA: BEBIDA GRATIS CENANDO EN EL LOCAL (LUNES A JUEVES) */
 .ofertas-sec{background:var(--brown);padding:3.5rem 6%}
 .ofertas-hd{max-width:1180px;margin:0 auto 2rem;text-align:center}
 .ofertas-hd .oferta-eyebrow{font-size:.72rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow);margin-bottom:.6rem}
@@ -420,9 +420,6 @@ section{padding:5rem 6%}
 .oferta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.3)}
 .oferta-legal{max-width:1180px;margin:1.4rem auto 0;text-align:center;font-size:.78rem;font-weight:700;color:rgba(255,253,248,.5)}
 @media(max-width:800px){.oferta-deco{font-size:6rem}}
-.promo-box{background:var(--greendim);border:1.5px dashed var(--green);border-radius:var(--r2);padding:.9rem 1rem}
-.promo-box-hd{font-weight:900;font-size:.92rem;color:var(--green3);margin-bottom:.3rem}
-.promo-box-txt{font-size:.8rem;font-weight:600;color:var(--gray);line-height:1.5;margin-bottom:.6rem}
 .promo-note{background:rgba(212,101,26,.1);border:1.5px solid var(--orangeborder);border-radius:var(--r2);padding:.6rem .85rem;font-size:.8rem;font-weight:700;color:var(--orange2);line-height:1.45;margin-top:.6rem}
 .cart-promo{background:var(--greendim);border:1.5px dashed var(--green);border-radius:10px;padding:.6rem .9rem;font-size:.79rem;font-weight:700;color:var(--green3);margin-bottom:.7rem;line-height:1.45}
 @media(max-width:860px){
@@ -1084,31 +1081,31 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
   <button class="aviso-envio-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pedir para recoger</button>
 </div>
 
-<!-- OFERTAS MARTES A JUEVES -->
+<!-- OFERTA: BEBIDA GRATIS CENANDO EN EL LOCAL (LUNES A JUEVES) -->
 <section class="ofertas-sec" id="ofertas">
   <div class="ofertas-hd">
     <p class="oferta-eyebrow">🔥 Ofertas de la semana</p>
-    <h2>MARTES, MIÉRCOLES<br>Y <span>JUEVES</span></h2>
-    <p>Un buen motivo para pedir entre semana. Solo estos tres días.</p>
+    <h2>DE LUNES<br>A <span>JUEVES</span></h2>
+    <p>Un buen motivo para venir a cenar entre semana.</p>
   </div>
   <div class="ofertas-grid">
 
     <div class="oferta-card recogida">
       <span class="oferta-deco">🥤</span>
-      <span class="oferta-chip" id="chip-recogida">Martes a jueves</span>
-      <h3>TÚ VIENES A RECOGER.<br>NOSOTROS PONEMOS LA BEBIDA.</h3>
-      <p class="oferta-txt">Haz tu pedido online, elige <strong>recoger en local</strong> y te invitamos a la bebida que quieras de la carta. Sin mínimo y sin letra pequeña.</p>
+      <span class="oferta-chip" id="chip-cena">Lunes a jueves</span>
+      <h3>TÚ VIENES A CENAR.<br>NOSOTROS PONEMOS LA BEBIDA.</h3>
+      <p class="oferta-txt">Ven a <strong>cenar en el local</strong> y te invitamos a la bebida. Solo para quien cene con nosotros: no se aplica a los pedidos para recoger.</p>
       <div class="oferta-precio">GRATIS <small>la bebida</small></div>
       <div class="oferta-cond">
-        <span>🏪 Solo recogida en local</span>
-        <span>📅 Martes a jueves</span>
-        <span>1 bebida por pedido</span>
+        <span>🍽️ Solo cenando en el local</span>
+        <span>📅 Lunes a jueves</span>
+        <span>🚫 No válido para recoger</span>
       </div>
-      <button class="oferta-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Pedir y recoger</button>
+      <button class="oferta-btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Ver la carta</button>
     </div>
 
   </div>
-  <p class="oferta-legal">Bebida gratis válida únicamente martes, miércoles y jueves.</p>
+  <p class="oferta-legal">Bebida gratis válida únicamente cenando en el local, de lunes a jueves. No válida para pedidos de recogida.</p>
 </section>
 
 <!-- CARTEL DE NAVIDAD: se muestra hasta EV_HASTA (ver initEventoNavidad) -->
@@ -1335,13 +1332,6 @@ nav.scrolled{background:rgba(253,252,248,.86);backdrop-filter:saturate(1.4) blur
           <div id="no-delivery-day-warn" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:.6rem .9rem;margin-bottom:.6rem;font-size:.85rem;color:#856404;"></div>
           <div class="otype-wrap">
             <button class="otype-btn active" id="ot-local" onclick="setOT('local')">🏪 Recoger en local</button>
-          </div>
-        </div>
-        <div class="fg full" id="promo-drink-wrap" style="display:none">
-          <div class="promo-box">
-            <div class="promo-box-hd">🥤 ¡Bebida GRATIS!</div>
-            <p class="promo-box-txt">Por recoger tu pedido en el local de martes a jueves te invitamos a la bebida. Elige la tuya:</p>
-            <select class="finput" id="promo-drink" onchange="setFreeDrink(this.value)"></select>
           </div>
         </div>
         <div class="fg full" id="addr-group" style="display:none">
@@ -2306,8 +2296,7 @@ function renderCart(){
   el.innerHTML=cart.map((it,i)=>`<div class="c-item">${thumbHTML({img:it.img,name:it.name,cat:(PRODUCTS.find(p=>p.id===it.id)||{}).cat},'c-item-img')}<div class="c-item-info"><p class="c-item-name">${it.name}</p><p class="c-item-ext">${it.extras&&it.extras.length?'+ '+it.extras.map(e=>e.name).join(', '):''}${it.extras&&it.extras.length&&it.removed&&it.removed.length?' · ':''}${it.removed&&it.removed.length?'<span style="color:#e07b39">SIN: '+it.removed.join(', ')+'</span>':it.extras&&it.extras.length?'':'Sin cambios'}</p><div class="c-item-bot"><span class="c-item-price">${it.lineTotal.toFixed(2)}€</span><div class="c-item-qty"><button class="cqb" onclick="cCQ(${i},-1)">−</button><span style="font-size:.85rem;font-weight:600;min-width:14px;text-align:center">${it.qty}</span><button class="cqb" onclick="cCQ(${i},1)">+</button></div></div></div><button class="c-item-del" onclick="dCI(${i})">🗑</button></div>`).join('');
   const sub=cart.reduce((a,i)=>a+i.lineTotal,0);
   const _noDel=`<div class="cart-promo">🏪 <strong>Solo recogida en local</strong>.</div>`;
-  const _promoDrink=isPromoDay()?`<div class="cart-promo">🥤 <strong>Recoge en local y te regalamos la bebida.</strong> Escoge la que quieras al hacer el pago.</div>`:'';
-  ft.innerHTML=_closedWarn+_warn+_noDel+_promoDrink+`<div class="cart-row"><span>Subtotal</span><span>${sub.toFixed(2)} €</span></div><hr class="cart-divider"/><div class="cart-row total"><span>TOTAL</span><span>${sub.toFixed(2)} €</span></div><button class="btn-checkout" ${_closed?'disabled':''} onclick="oCO()">Ir al pago →</button>`;
+  ft.innerHTML=_closedWarn+_warn+_noDel+`<div class="cart-row"><span>Subtotal</span><span>${sub.toFixed(2)} €</span></div><hr class="cart-divider"/><div class="cart-row total"><span>TOTAL</span><span>${sub.toFixed(2)} €</span></div><button class="btn-checkout" ${_closed?'disabled':''} onclick="oCO()">Ir al pago →</button>`;
 }
 function cCQ(i,d){const _q=cart[i].qty;cart[i].qty=Math.max(1,cart[i].qty+d);cart[i].lineTotal=cart[i].unitPrice*cart[i].qty;chaoAnalytics.changeQty(cart[i],cart[i].qty-_q);renderCart();updCount();}
 function dCI(i){const _it=cart[i];cart.splice(i,1);chaoAnalytics.removeFromCart(_it);renderCart();updCount();}
@@ -2352,7 +2341,6 @@ function oCO(){
     _noDeliveryWarn.innerHTML='🏪 Ya <strong>no hacemos reparto a domicilio</strong>. Recoge tu pedido en el local.';
     _noDeliveryWarn.style.display='block';
   }
-  updPromoUI();
   updCS();
   document.getElementById('checkout-ov').classList.add('open');
   document.body.style.overflow='hidden';
@@ -2403,26 +2391,6 @@ function irAlPackDuo(){
   if(!isPromoDay()){toast('El Pack Dúo vuelve el martes 🛵');document.getElementById('menu').scrollIntoView({behavior:'smooth'});return;}
   openProd(200);
 }
-let freeDrink=null;
-function freeDrinkEligible(){return oType==='local'&&isPromoDay();}
-function setFreeDrink(v){freeDrink=v;}
-function updPromoUI(){
-  const w=document.getElementById('promo-drink-wrap');
-  if(w){
-    const ok=freeDrinkEligible();
-    w.style.display=ok?'block':'none';
-    if(ok){
-      const sel=document.getElementById('promo-drink');
-      if(sel){
-        if(!sel.options.length){
-          const drinks=PRODUCTS.filter(x=>x.cat==='Bebidas');
-          sel.innerHTML=drinks.map(d=>`<option value="${d.name}">${d.name}</option>`).join('');
-        }
-        freeDrink=sel.value||null;
-      }
-    } else freeDrink=null;
-  }
-}
 function initAvisoEnvio(){
   oType='local';shipCost=0;
   const el=document.getElementById('aviso-envio');
@@ -2432,8 +2400,8 @@ function initAvisoEnvio(){
   el.style.display='flex';
 }
 function initPromoUI(){
-  const hoy=isPromoDay();
-  [['chip-recogida','Disponible hoy']].forEach(([id,txt])=>{
+  const hoy=[1,2,3,4].includes(new Date().getDay()); // bebida gratis cenando en el local: lunes a jueves
+  [['chip-cena','Disponible hoy']].forEach(([id,txt])=>{
     const el=document.getElementById(id);
     if(el&&hoy){el.textContent='✅ '+txt;el.classList.add('hoy');}
   });
@@ -2450,7 +2418,6 @@ function setOT(t){
   const bl=document.getElementById('ot-local');if(bl)bl.classList.add('active');
   const ag=document.getElementById('addr-group');if(ag)ag.style.display='none';
   const dw=document.getElementById('dinfo-wrap');if(dw)dw.innerHTML='';
-  updPromoUI();
   updCS();
 }
 function updCS(){
@@ -2587,16 +2554,9 @@ async function _placeOrder(){
     payInfo.amount=cashExact?total:cashAmount;
     payInfo.change=cashExact?0:parseFloat((cashAmount-total).toFixed(2));
   }
-  // Promo: bebida gratis al recoger en local de martes a jueves
   const items=[...cart];
-  let promoDrink=null;
-  if(freeDrinkEligible()&&freeDrink){
-    promoDrink=freeDrink;
-    const _d=PRODUCTS.find(x=>x.cat==='Bebidas'&&x.name===freeDrink);
-    items.push({id:'promo-bebida',name:'🥤 '+freeDrink+' — GRATIS (promo recogida)',img:_d?_d.img:'./sin_foto.jpeg',unitPrice:0,qty:1,lineTotal:0,extras:[],removed:[],promo:true});
-  }
   const ts=Date.now();
-  const order={id,name,phone,address:addr,notes,type:oType,items,subtotal:sub,shipping:ship,discount,total,payment:payInfo,promoDrink,status:'nuevos',time:tStr,timestamp:ts,isNew:true,
+  const order={id,name,phone,address:addr,notes,type:oType,items,subtotal:sub,shipping:ship,discount,total,payment:payInfo,status:'nuevos',time:tStr,timestamp:ts,isNew:true,
     eta:calcEta(ts,oType,0)};
   // ID del documento generado de antemano: si hay que reintentar, se reescribe el mismo pedido (sin duplicados)
   if(db) order.fbId=db.collection('orders').doc().id;
@@ -2607,7 +2567,7 @@ async function _placeOrder(){
   if(ok){
     // Solo ahora, con el pedido guardado de verdad, vaciamos el carrito
     cart=[];updCount();
-    payMethod='card';cashExact=false;cashAmount=0;freeDrink=null;
+    payMethod='card';cashExact=false;cashAmount=0;
     toast('¡Pedido recibido! 🔥');
     // Preguntar si quiere recibir novedades (solo la primera vez por teléfono)
     nlAfterOrder(name,phone);
@@ -2654,7 +2614,7 @@ async function retrySend(){
   const o=curOrder();if(!o)return;
   const b=document.getElementById('st-retry');if(b){b.disabled=true;b.textContent='Reintentando…';}
   const ok=await sendOrder(o);
-  if(ok){cart=[];updCount();payMethod='card';cashExact=false;cashAmount=0;freeDrink=null;toast('¡Pedido recibido! 🔥');nlAfterOrder(o.name,o.phone);}
+  if(ok){cart=[];updCount();payMethod='card';cashExact=false;cashAmount=0;toast('¡Pedido recibido! 🔥');nlAfterOrder(o.name,o.phone);}
 }
 
 // ── STATUS ────────────────────────────────────────────────────────────────────

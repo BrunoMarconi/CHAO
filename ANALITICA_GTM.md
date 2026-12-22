@@ -62,7 +62,7 @@ Antes de cada evento de comercio electrónico se envía `{ecommerce: null}`. Mon
 
 Parámetros de los artículos (`items`): `item_id` (id del producto en la carta), `item_name`,
 `item_category`, `item_variant` (menú elegido, bebida y extras), `price` (precio unitario real con
-extras) y `quantity`. La bebida gratis de la promo va como `item_id: "promo-bebida"` a 0 €.
+extras) y `quantity`. La bebida gratis ya no va en los pedidos online (solo cenando en el local); en pedidos antiguos aparece como `item_id: "promo-bebida"` a 0 €.
 
 `purchase` y `refund`:
 - `transaction_id` = ID del documento del pedido en Firestore (único; no es un dato personal).
